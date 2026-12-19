@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Multi-stack execution-proof verifiers (Java, Go, Rust, Node/TS, Python).
+ * Multi-stack execution-proof verifiers (Go, Rust, Node/TS, Python).
  *
  * A passing exit code (0), existing test directory, or passing sibling suite
  * does NOT prove a selected target actually executed tests. Every selected
@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const TEST_FILE_RE =
-  /(?:\.(?:test|spec)\.[cm]?[jt]sx?|_test\.(?:go|py|rs)|(?:^|\/)test_[^/]+\.py|(?:Test|IT)\.java)$/;
+  /(?:\.(?:test|spec)\.[cm]?[jt]sx?|_test\.(?:go|py|rs)|(?:^|\/)test_[^/]+\.py)$/;
 
 function toPosixRelative(root, file) {
   const resolvedRoot = fs.existsSync(root) ? fs.realpathSync(root) : root;

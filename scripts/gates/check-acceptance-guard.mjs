@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Multi-stack protected acceptance-contract weakening detector (Java, Go, Rust,
+ * Multi-stack protected acceptance-contract weakening detector (Go, Rust,
  * Node/TS, Python).
  *
  * Returns `{ blocking, warnings }`:
@@ -14,10 +14,10 @@
  * helpers can evade it. Pair with code review and execution proofs.
  */
 const DEFAULT_TEST_RE =
-  /(?:\.(?:spec|test)\.[cm]?[jt]sx?|_test\.(?:go|py|rs)|(?:^|\/)test_[^/]+\.py|(?:Test|IT)\.java)$/;
+  /(?:\.(?:spec|test)\.[cm]?[jt]sx?|_test\.(?:go|py|rs)|(?:^|\/)test_[^/]+\.py)$/;
 const DEFAULT_FORMAL_RE = /(?:^|\/)(?:tests\/formal|formal|specs|tla)\/.+\.(?:tla|cfg|lean)$/;
 const SKIP_MARKER_RE =
-  /\b(?:test|it|describe)\.(?:skip|fixme|fail)\s*\(|@pytest\.mark\.skip\b|\bt\.Skip\s*\(|#\[ignore\b|@Disabled\b/;
+  /\b(?:test|it|describe)\.(?:skip|fixme|fail)\s*\(|@pytest\.mark\.skip\b|\bt\.Skip\s*\(|#\[ignore\b/;
 const ASSERTION_RE =
   /\b(?:expect|assert|assertEquals|assertTrue|assertFalse|assertRaises|require\.|assert_eq!|assert!)\s*[.(]/g;
 

@@ -3,7 +3,7 @@
  * Configurable feature-per-folder cross-unit import edge ratchet
  * (two-sided shrink-only).
  *
- * Works across Java, Go, Rust, Node/TS, and Python by supplying a repo-native
+ * Works across Go, Rust, Node/TS, and Python by supplying a repo-native
  * `unitResolver(repoPath) -> { layer, unit } | null` instead of hardcoding one
  * directory layout.
  *

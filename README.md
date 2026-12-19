@@ -2,7 +2,7 @@
 
 Pure English agent spec (zero fluff). **First principles · zero tolerance · fast deterministic tooling over prose.**
 
-- **5 stacks**: Java · Go · Rust · Node/TS · Python (no PHP) — fast modern stack (`pnpm`, `oxlint`, `oxfmt`, `Vitest`, `uv`, `ruff`).
+- **4 stacks**: Go · Rust · Node/TS · Python — fast modern stack (`pnpm`, `oxlint`, `oxfmt`, `Vitest`, `uv`, `ruff`).
 - **Red-or-Delete**: always-green slop tests deleted on sight.
 - **Golden Source**: 0 ADRs, 0 dup docs, 0 body comments (`INVARIANT:` + directives + SDK docs).
 - **Hosted CI** = unbypassable gate. **DAG `G00`–`G21`**, Tier `S/M/L`, `.harden/goal-ledger.json`.
@@ -12,7 +12,7 @@ Pure English agent spec (zero fluff). **First principles · zero tolerance · fa
 ```text
 Read SKILL.md at https://github.com/sixtycat2000-ctrl/crazy-solid-persistent (or <path>).
 Run G00 -> Goal Board (G00-G21). Execute <all|G03|G11|G13,G14> via 9-step loop.
-Migrate per profiles/five-stacks.md, delete slop/ADRs/prose, prove red+green, diff audit.
+Migrate per profiles/four-stacks.md, delete slop/ADRs/prose, prove red+green, diff audit.
 ```
 
 Global install: `ln -s <path>/crazy-solid-persistent ~/.agents/skills/crazy-solid-persistent`
@@ -109,4 +109,4 @@ flowchart LR
 
 ## Map
 
-[`SKILL.md`](SKILL.md) · [`five-stacks`](profiles/five-stacks.md) · [`goals/`](goals/G00-repo-probe.md) (`G00`-`G21`) · [`scripts/gates/`](scripts/gates/explore-states.mjs) · [`formal-examples/`](formal-examples/TaskLifecycle.tla) · [`skills-pack/`](skills-pack/development-quality/SKILL.md) · [`templates/`](templates/AGENTS.minimal.md) · `node scripts/validate-template.mjs`
+[`SKILL.md`](SKILL.md) · [`four-stacks`](profiles/four-stacks.md) · [`goals/`](goals/G00-repo-probe.md) (`G00`-`G21`) · [`scripts/gates/`](scripts/gates/explore-states.mjs) · [`formal-examples/`](formal-examples/TaskLifecycle.tla) · [`skills-pack/`](skills-pack/development-quality/SKILL.md) · [`templates/`](templates/AGENTS.minimal.md) · `node scripts/validate-template.mjs`

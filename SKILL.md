@@ -1,14 +1,14 @@
 ---
 name: crazy-solid-persistent
 description: >-
-  Zero-tolerance, first-principles multi-goal engineering engine (G00-G21) for Java, Go, Rust,
+  Zero-tolerance, first-principles multi-goal engineering engine (G00-G21) for Go, Rust,
   Node/TS, and Python. Enforces agent behavior via fast deterministic tooling over prose. Trigger:
   "crazy-solid", "harden repo", "run goal Gxx", "setup repo rules".
 ---
 
 # crazy-solid-persistent
 
-Agent-only zero-tolerance spec for `G00-G21` (slop tests, legacy stacks, ADRs, drifting docs, body comments, unsafe suppressions, unverified claims). Stacks: [`profiles/five-stacks.md`](profiles/five-stacks.md).
+Agent-only zero-tolerance spec for `G00-G21` (slop tests, legacy stacks, ADRs, drifting docs, body comments, unsafe suppressions, unverified claims). Stacks: [`profiles/four-stacks.md`](profiles/four-stacks.md).
 
 ## Modes
 
@@ -29,14 +29,14 @@ Agent-only zero-tolerance spec for `G00-G21` (slop tests, legacy stacks, ADRs, d
 8. **Code=Golden (0 ADRs)**: types/schemas/tests/queries/git; delete settled plans & ADRs; API docs only if `isPublicLibrary`.
 9. **Red-or-Delete**: delete always-green slop tests on sight.
 10. **Status**: `DONE (0/0)|FROZEN (N->M)|REJECTED (evid)|BLOCKED (tool/host/auth/upstream)|N/A`.
-11. **Context**: load only active `goals/Gxx-*.md` (+ `profiles/five-stacks.md`).
+11. **Context**: load only active `goals/Gxx-*.md` (+ `profiles/four-stacks.md`).
 
 ## 9-Step Loop
 1. **Measure** (native tools, no regex) -> 2. **PremiseCheck** (`REJECTED` if false) -> 3. **Contract** (code/type/schema/test) -> 4. **RedProbe** (violator MUST fail) -> 5. **Clean** (ablate, root fix, 1-wave migrate or freeze) -> 6. **LockTests** (Red-or-Delete, lowest boundary, indep. oracle) -> 7. **EncodeGate** (wire `check`+CI, red+green) -> 8. **DeleteProse** (prose/ADRs/plans) -> 9. **Audit** (read-only diff: hydration/races/leaks/fake-green/OS/prose -> fix -> rerun -> commit -> ledger).
 
 ## Goals
 
-- Profile: [`five-stacks.md`](profiles/five-stacks.md)
+- Profile: [`four-stacks.md`](profiles/four-stacks.md)
 - W0: [G00](goals/G00-repo-probe.md)
 - W1: [G01](goals/G01-toolchain-and-strict-types.md) · [G02](goals/G02-code-as-golden-source.md) · [G03](goals/G03-no-comments.md) · [G04](goals/G04-feature-per-folder-and-graph.md)
 - W2: [G05](goals/G05-single-authority-and-state-model.md) · [G06](goals/G06-observability-and-logs.md) · [G07](goals/G07-secret-redaction.md) · [G08](goals/G08-persistence-and-recovery.md)

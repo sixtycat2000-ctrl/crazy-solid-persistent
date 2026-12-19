@@ -176,8 +176,8 @@ for (const full of files) {
 }
 
 const masterSkill = fs.readFileSync(path.join(ROOT, "SKILL.md"), "utf8");
-if (!masterSkill.includes("G00-G21") || !masterSkill.includes("profiles/five-stacks.md")) {
-  violations.push("SKILL.md: must cover G00-G21 and link profiles/five-stacks.md");
+if (!masterSkill.includes("G00-G21") || !masterSkill.includes("profiles/four-stacks.md")) {
+  violations.push("SKILL.md: must cover G00-G21 and link profiles/four-stacks.md");
 }
 const goalFiles = files
   .map(toRel)
