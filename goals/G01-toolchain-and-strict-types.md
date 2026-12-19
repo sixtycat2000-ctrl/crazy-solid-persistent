@@ -1,0 +1,10 @@
+# G01 — Toolchain, Strict Types, Zero-Warn Lint, Hooks & CI
+Depends: `G00` | Always | Install: `development-quality`, `testing`, `encode-lessons-in-structure` | Ref: [`profiles/five-stacks.md`](../profiles/five-stacks.md).
+## Execute
+1. **Measure**: lockfile, pin, format, lint, prod+**test** typecheck, hooks, `.gitattributes`, `.gitignore`, CI, suppressions, focus/skip markers; flag `npm`/`yarn`, `ESLint`, `Prettier`, `Jest`, `pip`/`black`/`flake8`/`isort`.
+2. **RedProbe**: prove setup misses a test-file type error OR allows warnings, focus markers, unsafe suppressions, or bad commit subjects.
+3. **Migrate**: 1-wave switch to [`profiles/five-stacks.md`](../profiles/five-stacks.md) (delete old configs/deps); add [`templates/gitattributes.template`](../templates/gitattributes.template); gitignore `output/ logs/ coverage/ tmp/ .harden/ .env .env.* !.env.example`. Enforce pinned runtime, frozen lockfile, format `--check`, zero-warn lint (`-Werror`/`--max-warnings 0`/`-D warnings`), strict prod + **separate test typecheck** (Node/TS & Python runners skip it), ban focus & unscoped suppressions.
+4. **Hooks & CI**: `pre-commit` (staged fmt + 0-warn lint), worktree-safe `commit-msg` ([`scripts/gates/verify-commit.mjs`](../scripts/gates/verify-commit.mjs): Conventional Commits incl. `!`, `Merge `, `Revert "`, `<=72` chars, resolves `gitdir:`, GUI runtime fallback), `pre-push` (`check:push`). Mirror EXACT `check` in hosted CI (+ Go `-race`, Rust `--locked`, frozen locks, monorepo fan-out). Install base skills in `<target>/.agents/skills/` (separate from bundled product skills).
+5. **Prove**: test-file error fails; focus/suppression fails; worktree `gitdir:` rejects bad subject & accepts `feat(api)!: break` + `Merge branch 'main'`. Delete style prose. Reject: none (large brownfield: scoped baseline only; never drop `strict` / `--max-warnings 0`).
+## Done Criteria
+- `DONE (0/0)` (or scoped `FROZEN`): lock/fmt/0-warn/prod+test types/hooks/CI/`.gitattributes`/skills green + probes recorded.

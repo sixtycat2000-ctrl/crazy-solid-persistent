@@ -1,0 +1,2 @@
+{"id":"F-001","surfaceId":"auth","class":"coverage-gap","severity":"P1","status":"filed","needsDecision":false,"evidence":"Verified 2026-01-15: logout clears local token cache, but no automated test asserts an in-flight refresh response arriving after logout cannot resurrect the session."}
+{"id":"F-002","surfaceId":"agent-loop","class":"product-risk","severity":"P2","status":"fixed","needsDecision":false,"evidence":"Reproduced stale callback overwrite under concurrent resume; added executionId fencing check and regression test covering delayed completion after stop."}

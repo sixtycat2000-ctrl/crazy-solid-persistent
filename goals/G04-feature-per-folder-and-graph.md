@@ -1,0 +1,9 @@
+# G04 — Feature-per-Folder, Workspace & Module-Graph Ratchets
+Depends: `G01` | Tier `M`/`L` or `prodFiles >= 2` | Ref: [`profiles/five-stacks.md`](../profiles/five-stacks.md).
+## Execute
+1. **Map roles** (no gratuitous `git mv`): **Core** (0 UI/framework/shell), **Shell/UI/Transport** (views, HTTP/IPC/CLI, windows), **Shared/Contracts** (pure DTOs; 0 host-runtime/core/shell — stops `shell->shared->core`), **Ports** (pure interfaces; 0 shell/core/framework, even type-only). Monorepos: `apps/* -> packages/*` only, no undocumented `pkgA->pkgB`, 0 workspace cycles.
+2. **Measure**: stack resolver (`ArchUnit`, `go list -json`, `cargo metadata`, AST/`dependency-cruiser`, `import-linter`). List catch-alls (`libs/`, `utils/`, `helpers/`, `common/`), leaks, `"fromUnit -> toUnit"`, cycles, unresolved locals, dynamic loaders.
+3. **RedProbe**: catch ALL forbidden syntax (TS/JS: `import`, `import type`, side-effect, `export from`/`*`, `TSImportEquals`, `TSImportType`, `import()`, `require()`, aliases, **template-literal prefix**, `shell->shared->core`; other stacks: equivalent static/dynamic/reflection/re-export); allowed controls pass.
+4. **Clean & Gate**: break all cycles (`0`); new code in `<layer>/<feature>/`; freeze catch-alls via [`scripts/gates/check-ratchet-pattern.mjs`](../scripts/gates/check-ratchet-pattern.mjs) (target `[]`); **EMPTY allowlist** on cross-layer bans; freeze intra-layer `"fromUnit -> toUnit"` via [`scripts/gates/check-unit-edge-ratchet.mjs`](../scripts/gates/check-unit-edge-ratchet.mjs) with repo-specific `unitResolver` (prune dead edges same commit). Assert layer roots exist & scanned count `>0`. Wire in `check`/CI; delete hand-drawn maps. Ceiling: misses intra-file gods & event-bus/DB coupling (`G05`).
+## Done Criteria
+- `DONE` (0 cycles/leaks, `[]` placement) or `FROZEN` (shrink-only catch-alls & edges) + probes green.

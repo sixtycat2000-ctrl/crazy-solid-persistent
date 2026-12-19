@@ -1,0 +1,9 @@
+# G11 — Test Cleanup, Slop Deletion & Fault Injection
+Depends: `G09` | Trigger: focus/skip markers, fixed sleeps, always-green slop, mocked decisions, or `>=10` tests | **Iron Law**: cannot turn RED on a real fault => **slop, DELETE it**. Rules: [`skills-pack/testing/SKILL.md`](../skills-pack/testing/SKILL.md).
+## Execute
+1. **Measure**: run `test:intel audit --json` (or equiv.) for tautologies, mock-echoing-mock, mocked decisions, dead/retired tests, source-regex theater, dup bodies, fixed sleeps (`setTimeout`/`waitForTimeout`/`time.sleep`/`Thread.sleep`/`thread::sleep`), focus/skip markers.
+2. **Delete Slop**: drop always-green slop outright (log name + why unfalsifiable). Never add filler for test count.
+3. **Upgrade Real Guards**: `0` focus markers; replace source-regex checks with real exported API/handler calls (AST/source ONLY when artifact IS the contract, with red+green fixtures); replace sleeps with readiness signals + deadlines + controllable clocks; mocks control external I/O only (prod decides); use unsorted data, mid-chunk UTF-8/emoji, boundaries (`99` vs `100`), competing IDs/generations, start->cancel->late reply. Before replacing a **real** guard: (1) same-scope coverage diff (separate subprocess/worker/native), (2) inject the **same fault** (disable caches e.g. `--no-fsModuleCache`), (3) delete old ONLY once retained turns **RED** on fault & green on refactors. UI: inject 2 bounded renderer faults; confirm intended assertion turns RED (timeout/crash != catch).
+4. **Lock & Gate**: record red/green verdicts in commit; restore temp faults; enforce focus ban + `check:test-understanding` + `check:test-projects`; retire dead fixtures.
+## Done Criteria
+- `DONE` (0 focus, 0 known slop, smells deleted/fault-verified) or `FROZEN` (sleeps/skips in `findings.jsonl` + `surfaceId`).
